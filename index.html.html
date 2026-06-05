@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday My Love ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+body{
+font-family:'Poppins',sans-serif;
+background:#8b0000;
+overflow:hidden;
+}
+
+/* PAGES */
+
+.page{
+display:none;
+width:100%;
+height:100vh;
+justify-content:center;
+align-items:center;
+flex-direction:column;
+padding:20px;
+animation:fadeIn .8s ease;
+}
+
+.page.active{
+display:flex;
+}
+
+@keyframes fadeIn{
+from{
+opacity:0;
+transform:translateY(30px);
+}
+to{
+opacity:1;
+transform:translateY(0);
+}
+}
+
+/* TITLES */
+
+h1{
+font-family:'Great Vibes',cursive;
+font-size:4rem;
+color:white;
+text-align:center;
+animation:glow 2s infinite alternate;
+}
+
+@keyframes glow{
+from{
+text-shadow:0 0 10px white;
+}
+to{
+text-shadow:
+0 0 20px #ff99aa,
+0 0 40px #ff4d6d;
+}
+}
+
+p{
+color:white;
+text-align:center;
+}
+
+/* BUTTONS */
+
+button{
+padding:12px 30px;
+border:none;
+border-radius:30px;
+background:#ff4d6d;
+color:white;
+font-size:18px;
+cursor:pointer;
+margin-top:20px;
+transition:.3s;
+}
+
+button:hover{
+transform:scale(1.08);
+box-shadow:0 0 20px rgba(255,77,109,.8);
+}
+
+/* COVER */
+
+#cover{
+background:linear-gradient(135deg,#8b0000,#c1121f);
+}
+
+/* ENVELOPE */
+
+.envelope{
+width:300px;
+height:200px;
+background:#d62839;
+position:relative;
+border-radius:10px;
+cursor:pointer;
+box-shadow:0 10px 30px rgba(0,0,0,.3);
+animation:floatEnvelope 2s ease-in-out infinite;
+}
+
+.envelope:before{
+content:'';
+position:absolute;
+top:0;
+left:0;
+width:0;
+height:0;
+border-left:150px solid transparent;
+border-right:150px solid transparent;
+border-top:100px solid #c1121f;
+}
+
+@keyframes floatEnvelope{
+0%,100%{
+transform:translateY(0);
+}
+50%{
+transform:translateY(-12px);
+}
+}
+
+.seal{
+position:absolute;
+left:50%;
+top:50%;
+transform:translate(-50%,-50%);
+font-size:60px;
+animation:pulse 1.5s infinite;
+}
+
+@keyframes pulse{
+0%{
+transform:translate(-50%,-50%) scale(1);
+}
+50%{
+transform:translate(-50%,-50%) scale(1.2);
+}
+100%{
+transform:translate(-50%,-50%) scale(1);
+}
+}
+
+/* LETTER */
+
+.letter{
+background:#fffaf0;
+padding:30px;
+width:90%;
+max-width:800px;
+height:75vh;
+overflow:auto;
+border-radius:20px;
+box-shadow:0 15px 40px rgba(0,0,0,.3);
+line-height:1.8;
+}
+
+.letter h2{
+text-align:center;
+color:#8b0000;
+margin-bottom:20px;
+}
+
+.letter p{
+color:#222;
+}
+
+/* GALLERY */
+
+.gallery{
+display:flex;
+flex-wrap:wrap;
+gap:20px;
+justify-content:center;
+padding:20px;
+}
+
+.polaroid{
+background:white;
+padding:10px 10px 40px;
+box-shadow:0 8px 20px rgba(0,0,0,.3);
+transition:.4s;
+}
+
+.polaroid:hover{
+transform:scale(1.15);
+z-index:10;
+}
+
+.polaroid img{
+width:220px;
+height:260px;
+object-fit:cover;
+display:block;
+}
+
+/* MUSIC PAGE */
+
+.record{
+width:250px;
+height:250px;
+background:black;
+border-radius:50%;
+position:relative;
+animation:spin 4s linear infinite;
+margin-bottom:20px;
+}
+
+.record::after{
+content:'';
+width:70px;
+height:70px;
+background:#ff4d6d;
+border-radius:50%;
+position:absolute;
+top:50%;
+left:50%;
+transform:translate(-50%,-50%);
+}
+
+@keyframes spin{
+from{
+transform:rotate(0deg);
+}
+to{
+transform:rotate(360deg);
+}
+}
+
+.song-link{
+color:white;
+font-size:20px;
+text-decoration:none;
+margin-top:10px;
+}
+
+/* FLOATING HEARTS */
+
+.heart{
+position:fixed;
+bottom:-20px;
+pointer-events:none;
+animation:floatHeart 8s linear forwards;
+}
+
+@keyframes floatHeart{
+to{
+transform:translateY(-120vh);
+opacity:0;
+}
+}
+
+@media(max-width:768px){
+
+h1{
+font-size:2.5rem;
+}
+
+.polaroid img{
+width:130px;
+height:170px;
+}
+
+}
+
+</style>
+</head>
+<body>
+
+<audio id="birthdayMusic" loop>
+<source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<!-- COVER -->
+
+<section class="page active" id="cover">
+
+<h1>Happy Birthday Baby ❤️</h1>
+
+<p>I hope this little surprise makes you smile ✨</p>
+
+<button onclick="showPage('envelopePage')">
+Open Your Gift 🎁
+</button>
+
+</section>
+
+<!-- ENVELOPE -->
+
+<section class="page" id="envelopePage">
+
+<h1>For You ❤️</h1>
+
+<div class="envelope" onclick="openEnvelope()">
+<div class="seal">💌</div>
+</div>
+
+<p>Click the Envelope</p>
+
+</section>
+
+<!-- LETTER -->
+
+<section class="page" id="letterPage">
+
+<div class="letter">
+
+<h2>Happy Birthday, My Love ❤️</h2>
+
+<p>
+Today is a very special day because it's the day the most amazing person in my life was born. As I celebrate your birthday, I want to take this opportunity to tell you how much you truly mean to me and how grateful I am to have you in my life.
+</p>
+
+<br>
+
+<p>
+My love, words will never be enough to describe how much I love you. Every day that I spend with you feels like a blessing. You have brought so much happiness, comfort, and love into my life, and I honestly cannot imagine my world without you in it. You are not only my boyfriend but also my best friend, my safe place, my biggest supporter, and my greatest love.
+</p>
+
+<br>
+
+<p>
+Thank you for always being there for me through every smile, every tear, every challenge, and every victory. Thank you for loving me when I'm at my best and even when I'm not. Thank you for your patience, your understanding, your kindness, and the way you make me feel loved every single day. You have a beautiful heart, and I hope you never forget how special you are.
+</p>
+
+<br>
+
+<p>
+On your birthday, I want you to know how proud I am of the person you are. I admire your strength, your determination, your hard work, and your ability to keep moving forward no matter what obstacles come your way. You inspire me more than you know. Watching you grow and chase your dreams makes me so proud, and I will always be here cheering you on every step of the way.
+</p>
+
+<br>
+
+<p>
+I hope this year brings you everything your heart desires. I hope you achieve your goals, create unforgettable memories, discover new opportunities, and experience endless happiness. You deserve all the good things this world has to offer because you have one of the kindest souls I've ever known.
+</p>
+
+<br>
+
+<p>
+Thank you for every laugh we've shared, every late-night conversation, every sweet message, every warm hug, and every precious memory we've created together. These moments may seem simple, but they mean the world to me because I get to share them with you.
+</p>
+
+<br>
+
+<p>
+No matter how much time passes, my feelings for you only grow stronger. Every day I find new reasons to love you. Your smile brightens my darkest days, your voice comforts my heart, and your love gives me strength. You have made my life more beautiful simply by being a part of it.
+</p>
+
+<br>
+
+<p>
+As you celebrate another year of your life, I want you to remember that you are deeply loved, appreciated, and cherished. There is someone who believes in you, supports you, and loves you with all her heart—and that person is me.
+</p>
+
+<br>
+
+<p>
+Happy Birthday, my handsome, my favorite person, my best friend, and my greatest love. May your day be filled with joy, laughter, love, and everything that makes you happy. I pray that this new chapter of your life will be filled with blessings, success, good health, and countless reasons to smile.
+</p>
+
+<br>
+<p>
+I love you more than words can ever express, more than distance can measure, and more than time can ever change. Today, tomorrow, and always, my heart belongs to you.
+</p>
+
+<br>
+
+<p>
+Happy Birthday, baby. ❤️🎂🎉
+</p>
+
+<br>
+
+<p>
+Forever Yours ❤️<br>
+Darling
+</p>
+
+<center>
+<button onclick="showPage('memoryPage')">
+View Memories 📸
+</button>
+</center>
+
+</div>
+
+</section>
+
+<!-- MEMORIES -->
+
+<section class="page" id="memoryPage">
+
+<h1>Our Memories ❤️</h1>
+
+<div class="gallery">
+
+<div class="polaroid">
+        <img src="Photo1.jpg.jpg" alt="Photo 1">
+    </div>
+
+    <div class="polaroid">
+        <img src="Photo2.jpg.jpg" alt="Photo 2">
+    </div>
+
+    <div class="polaroid">
+        <img src="Photo4.jpg.jpg" alt="Photo 4">
+    </div>
+
+    <div class="polaroid">
+        <img src="Photo6.jpg.jpg" alt="Photo 6">
+    </div>
+
+</div>
+
+<button onclick="showPage('musicPage')">
+One More Surprise 🎵
+</button>
+
+</section>
+
+<!-- MUSIC PAGE -->
+
+<section class="page" id="musicPage">
+
+<h1>This Song Reminds Me Of You ❤️</h1>
+
+<div class="record"></div>
+
+<a class="song-link"
+href="https://youtu.be/jcXOMPUEb88"
+target="_blank">
+🎵 Play This Song
+</a>
+
+<button onclick="showPage('cover')">
+Start Again ❤️
+</button>
+
+</section>
+
+<script>
+
+function showPage(id){
+
+document.querySelectorAll('.page').forEach(page=>{
+page.classList.remove('active');
+});
+
+document.getElementById(id).classList.add('active');
+
+}
+
+function openEnvelope(){
+
+const music=document.getElementById('birthdayMusic');
+
+music.volume=0.5;
+music.play();
+
+showPage('letterPage');
+
+}
+
+setInterval(()=>{
+
+const heart=document.createElement('div');
+
+heart.classList.add('heart');
+
+heart.innerHTML='❤️';
+
+heart.style.left=Math.random()*100+'vw';
+heart.style.fontSize=(Math.random()*20+15)+'px';
+
+document.body.appendChild(heart);
+
+setTimeout(()=>{
+heart.remove();
+},8000);
+
+},500);
+
+</script>
+
+</body>
+</html>
